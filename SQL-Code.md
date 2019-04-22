@@ -1,16 +1,19 @@
 ## Below is the SQL code user to create the above diagram
 _Note the inclusion of the key names and identifiers: I found this to be somewhat helpful with keeping track of relationships_
 
+
 CREATE TABLE `user`
 (
- `userID`    int(11) NOT NULL AUTO_INCREMENT ,
- `username`  varchar(20) NOT NULL ,
- `password`  varchar(60) NOT NULL ,
- `birthday`  varchar(8) NOT NULL ,
- `email`     varchar(120) NOT NULL ,
- `name`      varchar(200) NOT NULL ,
- `phone_num` varchar(25) ,
- `address`   varchar(200) ,
+ `userID`         int(11) NOT NULL AUTO_INCREMENT ,
+ `username`       varchar(20) NOT NULL ,
+ `password`       varchar(60) GENERATED ALWAYS AS (AUTO_INCREMENT) STORED ,
+ `birthday`       varchar(8) NOT NULL ,
+ `email`          varchar(120) NOT NULL ,
+ `name`           varchar(200) NOT NULL ,
+ `phone_num`      varchar(25) ,
+ `address`        varchar(200) ,
+ `oauth_provider` varchar(45) ,
+ `oauth_uid`      varchar(45) ,
 PRIMARY KEY (`userID`)
 );
 
@@ -42,24 +45,6 @@ CREATE TABLE `comment`
 PRIMARY KEY (`comment_id`, `post_id`),
 KEY `fkIdx_4` (`post_id`),
 CONSTRAINT `FK_UserComment` FOREIGN KEY `fkIdx_4` (`post_id`) REFERENCES `post` (`post_id`)
-);
-
-CREATE TABLE `google_acct`
-(
- `google_id` varchar(30) NOT NULL ,
- `userID`    int(11) NOT NULL ,
-PRIMARY KEY (`userID`),
-KEY `fkIdx_5` (`userID`),
-CONSTRAINT `FK_userGID` FOREIGN KEY `fkIdx_5` (`userID`) REFERENCES `user` (`userID`)
-);
-
-CREATE TABLE `facebook_acct`
-(
- `userID`      int(11) NOT NULL ,
- `facebook_id` varchar(30) NOT NULL ,
-PRIMARY KEY (`userID`),
-KEY `fkIdx_6` (`userID`),
-CONSTRAINT `FK_userFID` FOREIGN KEY `fkIdx_6` (`userID`) REFERENCES `user` (`userID`)
 );
 
 CREATE TABLE `post_photo`
