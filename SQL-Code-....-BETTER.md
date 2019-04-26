@@ -19,8 +19,8 @@ CREATE TABLE `relationship`
  `relation_id` int(15) NOT NULL AUTO_INCREMENT ,
  `userID_2`    int(11) NOT NULL ,
 PRIMARY KEY (`relation_id`),
-FOREIGN KEY (`userID_1`) REFERENCES `user` (`userID`),
-FOREIGN KEY (`userID_2`) REFERENCES `user` (`userID`)
+FOREIGN KEY (`userID_1`) REFERENCES `user` (`id`),
+FOREIGN KEY (`userID_2`) REFERENCES `user` (`id`)
 );
 
 CREATE TABLE `post`
