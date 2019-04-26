@@ -1,6 +1,6 @@
 CREATE TABLE `user`
 (
- `userID`         int(11) NOT NULL AUTO_INCREMENT ,
+ `id`         int(11) NOT NULL AUTO_INCREMENT ,
  `username`       varchar(20) NOT NULL ,
  `password`       varchar(60) NOT NULL ,
  `birthday`       varchar(8) NOT NULL ,
@@ -10,7 +10,7 @@ CREATE TABLE `user`
  `address`        varchar(200) ,
  `oauth_provider` varchar(45) ,
  `oauth_uid`      varchar(45) ,
-PRIMARY KEY (`userID`)
+PRIMARY KEY (`id`)
 );
 
 CREATE TABLE `relationship`
@@ -35,7 +35,7 @@ CREATE TABLE `post`
  `time`        varchar(10)  ,
  `host`        varchar(200)  ,
 PRIMARY KEY (`post_id`),
-FOREIGN KEY (`userID`) REFERENCES `user` (`userID`)
+FOREIGN KEY (`userID`) REFERENCES `user` (`id`)
 );
 
 
